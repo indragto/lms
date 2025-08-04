@@ -3,34 +3,50 @@ document.addEventListener('DOMContentLoaded', () => {
     const gameBoard = document.getElementById('game-board');
     const gameStatus = document.getElementById('game-status');
 
-    const currentGameType = sessionStorage.getItem('currentGameType');
+    // Ambil data yang diperlukan dari sessionStorage
+    const currentGameId = parseInt(sessionStorage.getItem('currentGameId'), 10);
+    const currentUser = sessionStorage.getItem('currentUser');
     const currentChild = JSON.parse(sessionStorage.getItem('currentChild'));
 
-    if (!currentGameType || !currentChild) {
+    // Lindungi halaman: pastikan semua data ada
+    if (!currentGameId || !currentUser || !currentChild) {
+        alert('Sesi tidak valid. Silakan mulai lagi.');
         window.location.href = 'child-selector.html';
         return;
     }
 
-    // --- Game: Matching Pairs ---
-    if (currentGameType === 'MATCHING_PAIRS') {
-        gameTitle.textContent = 'Mencocokkan Gambar';
+    // Ambil database dari localStorage untuk menemukan detail game
+    const db = JSON.parse(localStorage.getItem('lms_db')) || {};
+    const parentGames = (db.games && db.games[currentUser]) ? db.games[currentUser] : [];
+    const currentGame = parentGames.find(game => game.id === currentGameId);
+
+    // Pastikan game ditemukan
+    if (!currentGame) {
+        alert('Game tidak ditemukan. Mungkin sudah dihapus.');
+        window.location.href = 'child-portal.html';
+        return;
+    }
+
+    // --- Logika Game: Mencocokkan Pasangan (Dinamis) ---
+    if (currentGame.type === 'MATCHING_PAIRS') {
+        gameTitle.textContent = currentGame.title; // Gunakan judul dari data game
         let firstCard = null;
         let secondCard = null;
         let lockBoard = false;
         let matchedPairs = 0;
 
-        const emojis = ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊'];
-        const cards = [...emojis, ...emojis]; // Create pairs
-        const totalPairs = emojis.length;
+        const items = currentGame.pairs; // Gunakan item dari data game
+        const cards = [...items, ...items]; // Buat pasangan
+        const totalPairs = items.length;
 
-        // Shuffle cards
+        // Acak kartu
         cards.sort(() => 0.5 - Math.random());
 
-        // Create card elements
-        cards.forEach(emoji => {
+        // Buat elemen kartu
+        cards.forEach(item => {
             const card = document.createElement('div');
             card.classList.add('match-card');
-            card.dataset.emoji = emoji;
+            card.dataset.item = item; // Gunakan 'item' sebagai pengganti 'emoji'
 
             const cardInner = document.createElement('div');
             cardInner.classList.add('match-card-inner');
@@ -40,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const cardBack = document.createElement('div');
             cardBack.classList.add('match-card-back');
-            cardBack.textContent = emoji;
+            cardBack.textContent = item;
 
             cardInner.appendChild(cardFront);
             cardInner.appendChild(cardBack);
@@ -62,14 +78,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             secondCard = this;
-            lockBoard = true; // Lock the board while checking for a match
+            lockBoard = true;
             gameStatus.textContent = 'Mengecek...';
 
             checkForMatch();
         }
 
         function checkForMatch() {
-            const isMatch = firstCard.dataset.emoji === secondCard.dataset.emoji;
+            const isMatch = firstCard.dataset.item === secondCard.dataset.item;
             isMatch ? disableCards() : unflipCards();
         }
 
@@ -102,5 +118,5 @@ document.addEventListener('DOMContentLoaded', () => {
             [firstCard, secondCard, lockBoard] = [null, null, false];
         }
     }
-    // --- End Game: Matching Pairs ---
+    // --- End Game Logic ---
 });

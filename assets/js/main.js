@@ -77,4 +77,83 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Render daftar anak saat halaman dimuat
     renderChildren();
+
+    // --- Logika Pembuatan Game ---
+    const createGameForm = document.getElementById('create-game-form');
+    const gameTitleInput = document.getElementById('game-title-input');
+    const gamePairsInput = document.getElementById('game-pairs-input');
+    const createdGamesList = document.getElementById('created-games-list');
+
+    // Inisialisasi data game jika belum ada
+    if (!db.games) {
+        db.games = {};
+    }
+    if (!db.games[currentUser]) {
+        db.games[currentUser] = [];
+    }
+
+    // Fungsi untuk me-render daftar game
+    function renderGames() {
+        createdGamesList.innerHTML = ''; // Kosongkan daftar
+        const parentGames = db.games[currentUser];
+
+        if (parentGames.length === 0) {
+            createdGamesList.innerHTML = '<li>Belum ada game yang dibuat.</li>';
+            return;
+        }
+
+        parentGames.forEach(game => {
+            const li = document.createElement('li');
+            li.textContent = game.title;
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Hapus';
+            deleteBtn.className = 'delete-game-btn';
+            deleteBtn.addEventListener('click', () => deleteGame(game.id));
+
+            li.appendChild(deleteBtn);
+            createdGamesList.appendChild(li);
+        });
+    }
+
+    // Fungsi untuk menghapus game
+    function deleteGame(gameId) {
+        // Hapus game dari array
+        db.games[currentUser] = db.games[currentUser].filter(game => game.id !== gameId);
+        // Simpan perubahan
+        localStorage.setItem('lms_db', JSON.stringify(db));
+        // Render ulang daftar
+        renderGames();
+    }
+
+    // Handle form pembuatan game
+    createGameForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = gameTitleInput.value.trim();
+        const pairsString = gamePairsInput.value.trim();
+
+        // Pisahkan item, hapus spasi, dan saring item kosong
+        const pairs = pairsString.split(',').map(item => item.trim()).filter(item => item !== '');
+
+        if (!title || pairs.length < 2) {
+            alert('Judul game harus diisi dan minimal harus ada 2 item untuk dicocokkan.');
+            return;
+        }
+
+        const newGame = {
+            id: Date.now(), // ID unik sederhana
+            title: title,
+            pairs: pairs,
+            type: 'MATCHING_PAIRS' // Tipe game untuk masa depan
+        };
+
+        db.games[currentUser].push(newGame);
+        localStorage.setItem('lms_db', JSON.stringify(db));
+
+        renderGames();
+        createGameForm.reset();
+    });
+
+    // Render daftar game saat halaman dimuat
+    renderGames();
 });

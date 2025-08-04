@@ -29,8 +29,15 @@
 
             <section id="games-section">
                 <h2>Game yang Dibuat</h2>
-                <p>Fitur pembuatan game akan segera hadir!</p>
-                <!-- Nanti di sini ada daftar game yang sudah dibuat -->
+                <ul id="created-games-list">
+                    <!-- Daftar game yang dibuat akan muncul di sini -->
+                </ul>
+                <form id="create-game-form">
+                    <h3>Buat Game Baru (Mencocokkan Pasangan)</h3>
+                    <input type="text" id="game-title-input" placeholder="Judul Game" required>
+                    <textarea id="game-pairs-input" placeholder="Masukkan item yang akan dicocokkan, pisahkan dengan koma (contoh: 🐶,🐱,🐰)" required></textarea>
+                    <button type="submit">Buat Game</button>
+                </form>
             </section>
 
             <section id="play-section">
