@@ -1,0 +1,256 @@
+/* General Body Styles */
+body {
+    font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', Arial, sans-serif;
+    background-color: #f0f8ff; /* AliceBlue */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Container for all content */
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+}
+
+/* Header Styles */
+header h1 {
+    color: #ff6347; /* Tomato */
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #555;
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* Form Styles */
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#login-form label {
+    font-size: 1.3em;
+    color: #008080; /* Teal */
+}
+
+#login-form input[type="text"] {
+    padding: 15px;
+    border: 3px solid #add8e6; /* LightBlue */
+    border-radius: 10px;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+#login-form input[type="text"]:focus {
+    outline: none;
+    border-color: #ff6347; /* Tomato */
+}
+
+/* Button Styles */
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    background-color: #4682b4; /* SteelBlue */
+    color: white;
+    font-size: 1.4em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #5a9bd8;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(1);
+}
+
+/* Child Selector Styles */
+#child-selection-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.child-card {
+    background-color: #ffcc80; /* Light Orange */
+    padding: 30px 40px;
+    border-radius: 15px;
+    font-size: 1.8em;
+    color: #a52a2a; /* Brown */
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.child-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #4682b4;
+    text-decoration: none;
+    font-size: 1.1em;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Child Portal Styles */
+.child-portal-container h1 {
+    color: #ff4500; /* Orangered */
+}
+
+#game-list-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.game-card {
+    background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+    width: 180px;
+    height: 180px;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.5em;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    font-weight: bold;
+    padding: 15px;
+}
+
+.game-card:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Different colors for different games */
+.game-card[data-game-type="COUNTING"] {
+    background: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%);
+}
+
+.game-card[data-game-type="QUIZ"] {
+    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+}
+
+/* Game Player Styles */
+.game-container {
+    max-width: 800px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#game-board {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    perspective: 1000px; /* For 3D flip effect */
+}
+
+#game-status {
+    margin-top: 20px;
+    font-size: 1.5em;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Matching Game Card Styles */
+.match-card {
+    width: 100px;
+    height: 100px;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.match-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+.match-card.flipped .match-card-inner {
+    transform: rotateY(180deg);
+}
+
+.match-card-front, .match-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4em;
+}
+
+.match-card-front {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.match-card-back {
+    background-color: #fff;
+    color: #333;
+    transform: rotateY(180deg);
+}
+
+/* Play Button Style */
+#play-section {
+    margin-top: 40px;
+}
+
+.play-button {
+    display: inline-block;
+    padding: 20px 40px;
+    font-size: 1.8em;
+    color: white;
+    background-color: #32cd32; /* LimeGreen */
+    border-radius: 15px;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.play-button:hover {
+    background-color: #3ae83a;
+    transform: scale(1.05);
+}

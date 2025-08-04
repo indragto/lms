@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Bermain - LMS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container child-portal-container">
+        <header>
+            <h1 id="child-welcome-message">Hai!</h1>
+            <a href="child-selector.html" class="back-link">Pilih Pemain Lain</a>
+        </header>
+
+        <main>
+            <h2>Pilih Game untuk Dimainkan!</h2>
+            <div id="game-list-container">
+                <!-- Game akan di-generate oleh JavaScript -->
+                <div class="game-card" data-game-type="MATCHING_PAIRS">
+                    <p>Mencocokkan Gambar</p>
+                </div>
+                <div class="game-card" data-game-type="COUNTING">
+                    <p>Belajar Menghitung</p>
+                </div>
+                 <div class="game-card" data-game-type="QUIZ">
+                    <p>Kuis Seru</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="assets/js/child-portal.js"></script>
+</body>
+</html>

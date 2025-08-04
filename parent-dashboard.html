@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor Orang Tua - LMS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="welcome-message">Selamat Datang!</h1>
+            <button id="logout-btn">Keluar</button>
+        </header>
+
+        <main>
+            <section id="children-section">
+                <h2>Anak-Anak Anda</h2>
+                <ul id="children-list">
+                    <!-- Daftar anak akan diisi oleh JavaScript -->
+                </ul>
+                <form id="add-child-form">
+                    <h3>Tambah Anak Baru</h3>
+                    <input type="text" id="child-name" placeholder="Nama Anak" required>
+                    <input type="number" id="child-age" placeholder="Usia (5 atau 6)" min="5" max="6" required>
+                    <button type="submit">Tambah</button>
+                </form>
+            </section>
+
+            <section id="games-section">
+                <h2>Game yang Dibuat</h2>
+                <p>Fitur pembuatan game akan segera hadir!</p>
+                <!-- Nanti di sini ada daftar game yang sudah dibuat -->
+            </section>
+
+            <section id="play-section">
+                <a href="child-selector.html" class="play-button">Pilih Anak & Mulai Bermain</a>
+            </section>
+        </main>
+    </div>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
